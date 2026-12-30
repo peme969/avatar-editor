@@ -1,5 +1,3 @@
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap");
-
 /* THEME VARS */
 :root {
     --bg: #ffffff;
@@ -78,7 +76,6 @@ body {
 .inventory-sections {
     width: 10vw;
     min-width: 116px;
-    flex-shrink: 0;
     overflow-y: auto;
     padding-top: 20px;
     background-color: var(--panel);
@@ -162,6 +159,45 @@ body {
     border-radius: 8px;
 }
 
+/* Only the Eyes tab is open at first. The tab buttons take over from here. */
+.item:not(.eyes) {
+    display: none;
+}
+
+/* FILLER WHILE IMAGES LOAD */
+.item > img:not(.loaded),
+.avatar.loading {
+    background-image: linear-gradient(
+        100deg,
+        transparent 30%,
+        var(--shine) 50%,
+        transparent 70%
+    );
+    background-size: 250% 100%;
+    animation: filler 1.2s linear infinite;
+}
+.item > img:not(.loaded) {
+    --shine: #f7f7f7;
+    background-color: #d9d9d9;
+}
+.avatar.loading {
+    --shine: rgba(255, 255, 255, 0.25);
+}
+@keyframes filler {
+    from {
+        background-position: 125% 0;
+    }
+    to {
+        background-position: -25% 0;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .item > img:not(.loaded),
+    .avatar.loading {
+        animation: none;
+    }
+}
+
 .item-description {
     font-size: 13px;
     color: var(--text);
@@ -174,18 +210,20 @@ body {
     position: fixed;
     top: 0;
     bottom: 0;
-    left: 60vw;
-    right: 0;
+    left: 62.5vw;
+    width: 30vw;
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
-    gap: 14px;
+    gap: 10px;
+    padding-top: max(56px, calc(50vh - 20vw));
 }
 
 .avatar {
     position: relative;
     flex-shrink: 0;
+    /* Space above the price box, smaller when the window is short */
+    margin-bottom: clamp(4px, calc(50vh - 10vw - 130px), 5vw);
     width: var(--avatar-size);
     height: var(--avatar-size);
     background-color: var(--card);
@@ -277,8 +315,10 @@ body {
 
     .preview {
         --avatar-size: min(42vw, 36vh);
+        box-sizing: border-box;
         position: static;
         order: 1;
+        width: 100%;
         display: grid;
         grid-template-columns: var(--avatar-size) 1fr;
         grid-template-rows: minmax(40px, 1fr) auto auto;
@@ -286,6 +326,7 @@ body {
         padding: 12px;
     }
     .avatar {
+        margin-bottom: 0;
         grid-row: 1 / -1;
         box-shadow: none;
     }
@@ -317,6 +358,7 @@ body {
     .inventory-sections {
         width: auto;
         min-width: 0;
+        flex-shrink: 0;
         flex-direction: row;
         gap: 8px;
         padding: 12px;

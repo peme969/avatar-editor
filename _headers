@@ -1,0 +1,5 @@
+# Cloudflare Pages: let browsers keep the item art for a day
+/thumbs/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/images/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
