@@ -27,6 +27,7 @@ function setLoading(layer, isLoading) {
 function pickItem(layer, item) {
   picked[layer] = item;
   updatePrice();
+  saveAvatar();
 
   var layerImg = document.getElementById(layer);
   var full = fullImage(item);
@@ -45,17 +46,72 @@ function pickItem(layer, item) {
   image.src = full;
 }
 
+function itemName(item) {
+  return item.children[1].textContent.trim();
+}
+
+function randomItem(layer) {
+  var choices = Array.from(
+    document.querySelectorAll(".item." + layer),
+  ).filter(
+    (item) =>
+      item != picked[layer] &&
+      !["Random", "None", "Invisible"].includes(itemName(item)),
+  );
+  return choices[Math.floor(Math.random() * choices.length)];
+}
+
+function clickItem(item) {
+  var layer = item.classList[1];
+  if (itemName(item) == "Random") item = randomItem(layer);
+  if (item) pickItem(layer, item);
+}
+
 for (var element of document.querySelectorAll(".item")) {
   element.onclick = function (e) {
-    var item = e.currentTarget;
-    var layer = item.classList[1];
-    if (item.children[1].textContent == "Random") {
-      var choices = Array.from(document.querySelectorAll(".item." + layer));
-      choices.splice(choices.indexOf(item), 1);
-      item = choices[Math.floor(Math.random() * choices.length)];
-    }
-    pickItem(layer, item);
+    clickItem(e.currentTarget);
   };
+  // Let people use the cards from the keyboard and with screen readers
+  element.tabIndex = 0;
+  element.setAttribute("role", "button");
+  element.setAttribute(
+    "aria-label",
+    itemName(element) + ", " + element.children[3].textContent.trim() + " coins",
+  );
+  element.onkeydown = function (e) {
+    if (e.key != "Enter" && e.key != " ") return;
+    e.preventDefault();
+    clickItem(e.currentTarget);
+  };
+}
+
+// Remember the avatar so it's still there after a reload.
+// Some items share an image, so the name is saved too.
+function itemKey(item) {
+  return fullImage(item).split("?")[0] + "|" + itemName(item);
+}
+
+function saveAvatar() {
+  var saved = {};
+  for (var layer in picked) saved[layer] = itemKey(picked[layer]);
+  try {
+    localStorage.setItem("avatar", JSON.stringify(saved));
+  } catch (err) {
+    // Storage is full or turned off. The editor still works without it.
+  }
+}
+
+function restoreAvatar() {
+  var saved;
+  try {
+    saved = JSON.parse(localStorage.getItem("avatar")) || {};
+  } catch (err) {
+    return;
+  }
+  for (var item of document.querySelectorAll(".item")) {
+    var layer = item.classList[1];
+    if (!picked[layer] && saved[layer] == itemKey(item)) pickItem(layer, item);
+  }
 }
 
 // Cards show a filler until their image is ready
@@ -69,119 +125,14 @@ for (var img of document.querySelectorAll(".item-img")) {
   };
 }
 
-function switchToBackground(event) {
-  document.querySelector(".active").classList.remove("active");
-  event.classList.add("active");
-  var elements = document.querySelectorAll(".item");
-  for (var element of elements) {
-    if (element.classList.contains("background")) {
-      element.style.display = "flex";
-      continue;
-    }
-    element.style.display = "none";
+function showCategory(button, category) {
+  document.querySelector(".inventory-btn.active").classList.remove("active");
+  button.classList.add("active");
+  for (var item of document.querySelectorAll(".item")) {
+    item.style.display = item.classList.contains(category) ? "flex" : "none";
   }
+  // Start each category at the top
+  document.querySelector(".items").scrollTo({ top: 0, behavior: "instant" });
 }
 
-function switchToEyes(event) {
-  document.querySelector(".active").classList.remove("active");
-  event.classList.add("active");
-  var elements = document.querySelectorAll(".item");
-  for (var element of elements) {
-    if (element.classList.contains("eyes")) {
-      element.style.display = "flex";
-      continue;
-    }
-    element.style.display = "none";
-  }
-}
-
-function switchToNoseMouth(event) {
-  document.querySelector(".active").classList.remove("active");
-  event.classList.add("active");
-  var elements = document.querySelectorAll(".item");
-  for (var element of elements) {
-    if (element.classList.contains("nose-mouth")) {
-      element.style.display = "flex";
-      continue;
-    }
-    element.style.display = "none";
-  }
-}
-
-function switchToFace(event) {
-  document.querySelector(".active").classList.remove("active");
-  event.classList.add("active");
-  var elements = document.querySelectorAll(".item");
-  for (var element of elements) {
-    if (element.classList.contains("face")) {
-      element.style.display = "flex";
-      continue;
-    }
-    element.style.display = "none";
-  }
-}
-
-function switchToHair(event) {
-  document.querySelector(".active").classList.remove("active");
-  event.classList.add("active");
-  var elements = document.querySelectorAll(".item");
-  for (var element of elements) {
-    if (element.classList.contains("hair")) {
-      element.style.display = "flex";
-      continue;
-    }
-    element.style.display = "none";
-  }
-}
-
-function switchToHat(event) {
-  document.querySelector(".active").classList.remove("active");
-  event.classList.add("active");
-  var elements = document.querySelectorAll(".item");
-  for (var element of elements) {
-    if (element.classList.contains("hat")) {
-      element.style.display = "flex";
-      continue;
-    }
-    element.style.display = "none";
-  }
-}
-
-function switchToNeck(event) {
-  document.querySelector(".active").classList.remove("active");
-  event.classList.add("active");
-  var elements = document.querySelectorAll(".item");
-  for (var element of elements) {
-    if (element.classList.contains("neck")) {
-      element.style.display = "flex";
-      continue;
-    }
-    element.style.display = "none";
-  }
-}
-
-function switchToBody(event) {
-  document.querySelector(".active").classList.remove("active");
-  event.classList.add("active");
-  var elements = document.querySelectorAll(".item");
-  for (var element of elements) {
-    if (element.classList.contains("body")) {
-      element.style.display = "flex";
-      continue;
-    }
-    element.style.display = "none";
-  }
-}
-
-function switchToClothing(event) {
-  document.querySelector(".active").classList.remove("active");
-  event.classList.add("active");
-  var elements = document.querySelectorAll(".item");
-  for (var element of elements) {
-    if (element.classList.contains("clothing")) {
-      element.style.display = "flex";
-      continue;
-    }
-    element.style.display = "none";
-  }
-}
+restoreAvatar();

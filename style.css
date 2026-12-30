@@ -164,6 +164,16 @@ body {
     display: none;
 }
 
+.item:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+}
+
+/* Empty layers would draw a thin outline around the avatar */
+.avatar > img:not([src]) {
+    display: none;
+}
+
 /* FILLER WHILE IMAGES LOAD */
 .item > img:not(.loaded),
 .avatar.loading {

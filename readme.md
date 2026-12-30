@@ -21,6 +21,7 @@ This is a browser-based avatar editor. It has a scrollable item list, layered pr
 - Random button in each category to select a random item.
 - Live total cost display that updates when you pick items.
 - Download your avatar as a PNG.
+- Your avatar is still there when you come back, saved in `localStorage`.
 - Dark and light themes with preference saved in `localStorage`.
 - Layout works on both desktop and mobile screens.
 - CSS variables for theme customization.
