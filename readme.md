@@ -71,8 +71,4 @@ Example `.item` card:
 </div>
 ```
 
-To keep new items loading fast, put the full PNG in `images/`, run `python make_thumbs.py`, and point the card at both files:
-
-```html
-<img class="item-img" loading="lazy" src="thumbs/my-hat.webp" data-full="images/my-hat.png" />
-```
+Upload your PNG to `images/`, then use its path in the card, such as `src="images/my-hat.png"`. After you push to `main`, GitHub makes the small thumbnail and updates the card for you. It does the same when you replace an image.

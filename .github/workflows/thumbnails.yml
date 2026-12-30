@@ -1,0 +1,45 @@
+name: Thumbnails
+
+# Makes thumbnails for new or changed item art and updates index.html to match.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "images/**"
+      - "index.html"
+      - "make_thumbs.py"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: thumbnails
+
+jobs:
+  thumbnails:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - run: pip install pillow
+
+      - run: python make_thumbs.py
+
+      - name: Save the changes
+        run: |
+          git add thumbs index.html
+          if git diff --cached --quiet; then
+            echo "Nothing to save"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update item thumbnails"
+          git push
