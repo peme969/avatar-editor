@@ -1,4 +1,6 @@
-![banner](https://github.com/peme969/avatar-editor/blob/main/Avatar-Editor.png?raw=true)
+<!-- old banner ![banner](https://github.com/peme969/avatar-editor/blob/main/Avatar-Editor.png?raw=true) -->
+<!-- ![banner more HD](https://github.com/user-attachments/assets/458b7931-7d15-405f-9ebe-4a4fbe097774) -->
+![720p version of banner](https://github.com/user-attachments/assets/8bdba702-1713-4005-95b1-510512b4a2c8)
 
 # Avatar Editor
 
