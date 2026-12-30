@@ -1,3 +1,16 @@
+function updatePrice() {
+  var price = 0;
+  for (var el of document.querySelector(".avatar").children) {
+    if (el.getAttribute("src")) {
+      price += parseInt(
+        document.querySelector(`img[src="${el.getAttribute("src")}"]`)
+          .parentElement.children[3].textContent,
+      );
+    }
+  }
+  document.querySelector(".avatar-price").textContent = price;
+}
+
 var elementList = document.querySelectorAll(".item");
 for (var element of elementList) {
   element.onclick = function (e) {
@@ -9,6 +22,7 @@ for (var element of elementList) {
         random =
           choices[Math.floor(Math.random() * choices.length)].children[0].src;
         document.getElementById("face").src = random;
+        updatePrice();
         return;
       }
       document.getElementById("face").src = e.currentTarget.children[0].src;
@@ -19,6 +33,7 @@ for (var element of elementList) {
         random =
           choices[Math.floor(Math.random() * choices.length)].children[0].src;
         document.getElementById("eyes").src = random;
+        updatePrice();
         return;
       }
       document.getElementById("eyes").src = e.currentTarget.children[0].src;
@@ -29,6 +44,7 @@ for (var element of elementList) {
         random =
           choices[Math.floor(Math.random() * choices.length)].children[0].src;
         document.getElementById("nose-mouth").src = random;
+        updatePrice();
         return;
       }
       document.getElementById("nose-mouth").src =
@@ -40,6 +56,7 @@ for (var element of elementList) {
         random =
           choices[Math.floor(Math.random() * choices.length)].children[0].src;
         document.getElementById("background").src = random;
+        updatePrice();
         return;
       }
       document.getElementById("background").src =
@@ -51,6 +68,7 @@ for (var element of elementList) {
         random =
           choices[Math.floor(Math.random() * choices.length)].children[0].src;
         document.getElementById("hair").src = random;
+        updatePrice();
         return;
       }
       document.getElementById("hair").src = e.currentTarget.children[0].src;
@@ -61,6 +79,7 @@ for (var element of elementList) {
         random =
           choices[Math.floor(Math.random() * choices.length)].children[0].src;
         document.getElementById("hat").src = random;
+        updatePrice();
         return;
       }
       document.getElementById("hat").src = e.currentTarget.children[0].src;
@@ -71,6 +90,7 @@ for (var element of elementList) {
         random =
           choices[Math.floor(Math.random() * choices.length)].children[0].src;
         document.getElementById("neck").src = random;
+        updatePrice();
         return;
       }
       document.getElementById("neck").src = e.currentTarget.children[0].src;
@@ -81,6 +101,7 @@ for (var element of elementList) {
         random =
           choices[Math.floor(Math.random() * choices.length)].children[0].src;
         document.getElementById("body").src = random;
+        updatePrice();
         return;
       }
       document.getElementById("body").src = e.currentTarget.children[0].src;
@@ -91,20 +112,12 @@ for (var element of elementList) {
         random =
           choices[Math.floor(Math.random() * choices.length)].children[0].src;
         document.getElementById("clothing").src = random;
+        updatePrice();
         return;
       }
       document.getElementById("clothing").src = e.currentTarget.children[0].src;
     }
-    var price = 0;
-    for (var el of document.querySelector(".avatar").children) {
-      if (el.getAttribute("src")) {
-        price += parseInt(
-          document.querySelector(`img[src="${el.getAttribute("src")}"]`)
-            .parentElement.children[3].textContent,
-        );
-      }
-    }
-    document.querySelector(".avatar-price").textContent = price;
+    updatePrice();
   };
   if (element.classList.contains("eyes")) {
     continue;
