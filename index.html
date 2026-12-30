@@ -1,6 +1,7 @@
 <html>
     <head>
         <title>Avatar Editor</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
         <link href="https://peme969.dev/favicon.ico" rel="icon" />
         <link href="style.css" rel="stylesheet" />
     </head>
@@ -9865,26 +9866,28 @@
                 </div>
             </div>
         </div>
-        <div class="avatar">
-            <img id="body" />
-            <img id="clothing" />
-            <img id="neck" />
-            <img id="hair" />
-            <img id="background" />
-            <img id="nose-mouth" />
-            <img id="eyes" />
-            <img id="face" />
-            <img id="hat" />
-        </div>
-        <button id="download-avatar">Download Avatar</button>
-        <div class="price">
-            Your avatar would cost
-            <span class="coin-img" style="left: 1px"></span
-            ><span
-                class="avatar-price"
-                style="left: 3; position: relative"
-            ></span>
-            coins
+        <div class="preview">
+            <div class="avatar">
+                <img id="body" />
+                <img id="clothing" />
+                <img id="neck" />
+                <img id="hair" />
+                <img id="background" />
+                <img id="nose-mouth" />
+                <img id="eyes" />
+                <img id="face" />
+                <img id="hat" />
+            </div>
+            <div class="price">
+                Your avatar would cost
+                <span class="coin-img" style="left: 1px"></span
+                ><span
+                    class="avatar-price"
+                    style="left: 3; position: relative"
+                >0</span>
+                coins
+            </div>
+            <button id="download-avatar">Download Avatar</button>
         </div>
         <script src="editor.js"></script>
         <script>
