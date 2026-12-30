@@ -1,6 +1,7 @@
 <!-- old banner ![banner](https://github.com/peme969/avatar-editor/blob/main/Avatar-Editor.png?raw=true) -->
 <!-- ![banner more HD](https://github.com/user-attachments/assets/458b7931-7d15-405f-9ebe-4a4fbe097774) -->
-![720p version of banner](https://github.com/user-attachments/assets/8bdba702-1713-4005-95b1-510512b4a2c8)
+<!-- ![720p version of banner](https://github.com/user-attachments/assets/8bdba702-1713-4005-95b1-510512b4a2c8) -->
+![Avatar-Editor: reverse-engineered CodeWizardsHQ avatar editor, a collab between Peme969 and Z!](banner.png)
 
 # Avatar Editor
 
@@ -19,6 +20,7 @@ This is a browser-based avatar editor. It has a scrollable item list, layered pr
 - Item cards show an image, name, XP, and coin cost.
 - Random button in each category to select a random item.
 - Live total cost display that updates when you pick items.
+- Download your avatar as a PNG.
 - Dark and light themes with preference saved in `localStorage`.
 - Layout works on both desktop and mobile screens.
 - CSS variables for theme customization.
@@ -27,7 +29,7 @@ This is a browser-based avatar editor. It has a scrollable item list, layered pr
 
 ## Planned Additions
 
-- Save and load avatars as JSON or an image.
+- Save and load avatars as JSON.
 - Allow users to upload custom images for layers.
 - Multiple saved avatar slots.
 - Drag-and-drop to reorder layers.
@@ -67,3 +69,4 @@ Example `.item` card:
   <span class="item-xp">0</span>
   <span class="item-coins"><span class="coin-img"></span>125</span>
 </div>
+```
