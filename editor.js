@@ -1,128 +1,72 @@
+// The item picked for each layer, such as { hat: <div class="item hat"> }
+var picked = {};
+
 function updatePrice() {
   var price = 0;
-  for (var el of document.querySelector(".avatar").children) {
-    if (el.getAttribute("src")) {
-      price += parseInt(
-        document.querySelector(`img[src="${el.getAttribute("src")}"]`)
-          .parentElement.children[3].textContent,
-      );
-    }
+  for (var item of Object.values(picked)) {
+    price += parseInt(item.children[3].textContent);
   }
   document.querySelector(".avatar-price").textContent = price;
 }
 
-var elementList = document.querySelectorAll(".item");
-for (var element of elementList) {
-  element.onclick = function (e) {
-    var choices, random;
-    if (e.currentTarget.classList.contains("face")) {
-      if (e.currentTarget.children[1].textContent == "Random") {
-        choices = Array.from(document.querySelectorAll(".face"));
-        choices.splice(choices.indexOf(e.currentTarget), 1);
-        random =
-          choices[Math.floor(Math.random() * choices.length)].children[0].src;
-        document.getElementById("face").src = random;
-        updatePrice();
-        return;
-      }
-      document.getElementById("face").src = e.currentTarget.children[0].src;
-    } else if (e.currentTarget.classList.contains("eyes")) {
-      if (e.currentTarget.children[1].textContent == "Random") {
-        choices = Array.from(document.querySelectorAll(".eyes"));
-        choices.splice(choices.indexOf(e.currentTarget), 1);
-        random =
-          choices[Math.floor(Math.random() * choices.length)].children[0].src;
-        document.getElementById("eyes").src = random;
-        updatePrice();
-        return;
-      }
-      document.getElementById("eyes").src = e.currentTarget.children[0].src;
-    } else if (e.currentTarget.classList.contains("nose-mouth")) {
-      if (e.currentTarget.children[1].textContent == "Random") {
-        choices = Array.from(document.querySelectorAll(".nose-mouth"));
-        choices.splice(choices.indexOf(e.currentTarget), 1);
-        random =
-          choices[Math.floor(Math.random() * choices.length)].children[0].src;
-        document.getElementById("nose-mouth").src = random;
-        updatePrice();
-        return;
-      }
-      document.getElementById("nose-mouth").src =
-        e.currentTarget.children[0].src;
-    } else if (e.currentTarget.classList.contains("background")) {
-      if (e.currentTarget.children[1].textContent == "Random") {
-        choices = Array.from(document.querySelectorAll(".background"));
-        choices.splice(choices.indexOf(e.currentTarget), 1);
-        random =
-          choices[Math.floor(Math.random() * choices.length)].children[0].src;
-        document.getElementById("background").src = random;
-        updatePrice();
-        return;
-      }
-      document.getElementById("background").src =
-        e.currentTarget.children[0].src;
-    } else if (e.currentTarget.classList.contains("hair")) {
-      if (e.currentTarget.children[1].textContent == "Random") {
-        choices = Array.from(document.querySelectorAll(".hair"));
-        choices.splice(choices.indexOf(e.currentTarget), 1);
-        random =
-          choices[Math.floor(Math.random() * choices.length)].children[0].src;
-        document.getElementById("hair").src = random;
-        updatePrice();
-        return;
-      }
-      document.getElementById("hair").src = e.currentTarget.children[0].src;
-    } else if (e.currentTarget.classList.contains("hat")) {
-      if (e.currentTarget.children[1].textContent == "Random") {
-        choices = Array.from(document.querySelectorAll(".hat"));
-        choices.splice(choices.indexOf(e.currentTarget), 1);
-        random =
-          choices[Math.floor(Math.random() * choices.length)].children[0].src;
-        document.getElementById("hat").src = random;
-        updatePrice();
-        return;
-      }
-      document.getElementById("hat").src = e.currentTarget.children[0].src;
-    } else if (e.currentTarget.classList.contains("neck")) {
-      if (e.currentTarget.children[1].textContent == "Random") {
-        choices = Array.from(document.querySelectorAll(".neck"));
-        choices.splice(choices.indexOf(e.currentTarget), 1);
-        random =
-          choices[Math.floor(Math.random() * choices.length)].children[0].src;
-        document.getElementById("neck").src = random;
-        updatePrice();
-        return;
-      }
-      document.getElementById("neck").src = e.currentTarget.children[0].src;
-    } else if (e.currentTarget.classList.contains("body")) {
-      if (e.currentTarget.children[1].textContent == "Random") {
-        choices = Array.from(document.querySelectorAll(".body"));
-        choices.splice(choices.indexOf(e.currentTarget), 1);
-        random =
-          choices[Math.floor(Math.random() * choices.length)].children[0].src;
-        document.getElementById("body").src = random;
-        updatePrice();
-        return;
-      }
-      document.getElementById("body").src = e.currentTarget.children[0].src;
-    } else {
-      if (e.currentTarget.children[1].textContent == "Random") {
-        choices = Array.from(document.querySelectorAll(".clothing"));
-        choices.splice(choices.indexOf(e.currentTarget), 1);
-        random =
-          choices[Math.floor(Math.random() * choices.length)].children[0].src;
-        document.getElementById("clothing").src = random;
-        updatePrice();
-        return;
-      }
-      document.getElementById("clothing").src = e.currentTarget.children[0].src;
-    }
-    updatePrice();
+// Cards show a small thumbnail. The avatar uses the full-size image.
+function fullImage(item) {
+  var img = item.querySelector(".item-img");
+  return img.dataset.full || img.getAttribute("src");
+}
+
+var loading = new Set();
+function setLoading(layer, isLoading) {
+  if (isLoading) loading.add(layer);
+  else loading.delete(layer);
+  document
+    .querySelector(".avatar")
+    .classList.toggle("loading", loading.size > 0);
+}
+
+function pickItem(layer, item) {
+  picked[layer] = item;
+  updatePrice();
+
+  var layerImg = document.getElementById(layer);
+  var full = fullImage(item);
+  layerImg.dataset.full = full;
+  setLoading(layer, true);
+
+  // Show the thumbnail straight away, then swap in the full image
+  layerImg.src = item.querySelector(".item-img").src;
+  var image = new Image();
+  image.onload = image.onerror = function (e) {
+    // Skip this if another item was picked while it was loading
+    if (picked[layer] != item) return;
+    if (e.type == "load") layerImg.src = full;
+    setLoading(layer, false);
   };
-  if (element.classList.contains("eyes")) {
+  image.src = full;
+}
+
+for (var element of document.querySelectorAll(".item")) {
+  element.onclick = function (e) {
+    var item = e.currentTarget;
+    var layer = item.classList[1];
+    if (item.children[1].textContent == "Random") {
+      var choices = Array.from(document.querySelectorAll(".item." + layer));
+      choices.splice(choices.indexOf(item), 1);
+      item = choices[Math.floor(Math.random() * choices.length)];
+    }
+    pickItem(layer, item);
+  };
+}
+
+// Cards show a filler until their image is ready
+for (var img of document.querySelectorAll(".item-img")) {
+  if (img.complete && img.naturalWidth) {
+    img.classList.add("loaded");
     continue;
   }
-  element.style.display = "none";
+  img.onload = img.onerror = function (e) {
+    e.currentTarget.classList.add("loaded");
+  };
 }
 
 function switchToBackground(event) {

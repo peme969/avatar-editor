@@ -70,3 +70,9 @@ Example `.item` card:
   <span class="item-coins"><span class="coin-img"></span>125</span>
 </div>
 ```
+
+To keep new items loading fast, put the full PNG in `images/`, run `python make_thumbs.py`, and point the card at both files:
+
+```html
+<img class="item-img" loading="lazy" src="thumbs/my-hat.webp" data-full="images/my-hat.png" />
+```
